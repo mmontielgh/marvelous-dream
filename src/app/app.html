@@ -1,0 +1,315 @@
+<div class="container">
+  <header>
+    <h1>97156 Session Note Generator</h1>
+    <p class="subtitle">RBT Caregiver Training Documentation</p>
+  </header>
+
+  <div class="actions-top">
+    <button class="btn btn-secondary" (click)="toggleDrafts()">
+      {{ showDrafts ? 'Hide Drafts' : 'View Drafts' }} ({{ savedDrafts.length }})
+    </button>
+    <button class="btn btn-warning" (click)="clearForm()">Clear Form</button>
+  </div>
+
+  <!-- Drafts Panel -->
+  <div class="drafts-panel" *ngIf="showDrafts">
+    <h3>Saved Drafts</h3>
+    <div class="draft-list" *ngIf="savedDrafts.length > 0">
+      <div class="draft-item" *ngFor="let draft of savedDrafts; let i = index">
+        <div class="draft-info">
+          <strong>Client:</strong> {{ draft.client || 'Not specified' }} | 
+          <strong>Caregiver:</strong> {{ draft.caregiver || 'Not specified' }}
+        </div>
+        <div class="draft-actions">
+          <button class="btn-small btn-primary" (click)="loadDraft(draft)">Load</button>
+          <button class="btn-small btn-danger" (click)="deleteDraft(i)">Delete</button>
+        </div>
+      </div>
+    </div>
+    <p *ngIf="savedDrafts.length === 0" class="no-drafts">No drafts saved yet</p>
+  </div>
+
+  <form class="note-form">
+    <!-- Basic Information -->
+    <section class="form-section">
+      <h2>Basic Information</h2>
+      
+      <div class="form-group">
+        <label for="client">Client Name/ID *</label>
+        <input 
+          type="text" 
+          id="client" 
+          [(ngModel)]="sessionNote.client" 
+          name="client"
+          placeholder="Enter client name or ID">
+      </div>
+
+      <div class="form-group">
+        <label for="caregiver">Caregiver Name/ID *</label>
+        <input 
+          type="text" 
+          id="caregiver" 
+          [(ngModel)]="sessionNote.caregiver" 
+          name="caregiver"
+          placeholder="Enter caregiver name or ID">
+      </div>
+    </section>
+
+    <!-- Caregiver Report -->
+    <section class="form-section">
+      <h2>Caregiver Report</h2>
+      
+      <div class="form-group">
+        <label for="caregiverReport">How is the client responding to protocols outside of 97156 services? *</label>
+        <textarea 
+          id="caregiverReport" 
+          [(ngModel)]="sessionNote.caregiverReport" 
+          name="caregiverReport"
+          rows="3"
+          placeholder="Example: caregiver reported client demonstrated target behaviors with minimal prompting during home routines"></textarea>
+      </div>
+    </section>
+
+    <!-- Training Targets -->
+    <section class="form-section">
+      <h2>Training Targets (BST)</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="target1">Target 1 *</label>
+          <input 
+            type="text" 
+            id="target1" 
+            [(ngModel)]="sessionNote.target1" 
+            name="target1"
+            placeholder="Example: implementing token economy">
+        </div>
+
+        <div class="form-group">
+          <label for="target2">Target 2 *</label>
+          <input 
+            type="text" 
+            id="target2" 
+            [(ngModel)]="sessionNote.target2" 
+            name="target2"
+            placeholder="Example: delivering praise statements">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="target3">Target 3</label>
+          <input 
+            type="text" 
+            id="target3" 
+            [(ngModel)]="sessionNote.target3" 
+            name="target3"
+            placeholder="Optional third target">
+        </div>
+
+        <div class="form-group">
+          <label for="target4">Target 4</label>
+          <input 
+            type="text" 
+            id="target4" 
+            [(ngModel)]="sessionNote.target4" 
+            name="target4"
+            placeholder="Optional fourth target">
+        </div>
+      </div>
+    </section>
+
+    <!-- Goal 1 -->
+    <section class="form-section">
+      <h2>Goal 1</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="goal1LevelHelp">Levels of Help *</label>
+          <input 
+            type="text" 
+            id="goal1LevelHelp" 
+            [(ngModel)]="sessionNote.goal1LevelHelp" 
+            name="goal1LevelHelp"
+            placeholder="Example: full physical, partial physical, gestural, verbal, independent">
+        </div>
+
+        <div class="form-group">
+          <label for="goal1Progress">Quantitative Progress *</label>
+          <input 
+            type="text" 
+            id="goal1Progress" 
+            [(ngModel)]="sessionNote.goal1Progress" 
+            name="goal1Progress"
+            placeholder="Example: 8/10 trials, 80% accuracy">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="goal1CaregiverAble">Caregiver was able to... *</label>
+        <textarea 
+          id="goal1CaregiverAble" 
+          [(ngModel)]="sessionNote.goal1CaregiverAble" 
+          name="goal1CaregiverAble"
+          rows="2"
+          placeholder="Example: demonstrate correct implementation of the token board during role-play with 90% accuracy"></textarea>
+      </div>
+    </section>
+
+    <!-- Goal 2 -->
+    <section class="form-section">
+      <h2>Goal 2</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="goal2LevelHelp">Levels of Help *</label>
+          <input 
+            type="text" 
+            id="goal2LevelHelp" 
+            [(ngModel)]="sessionNote.goal2LevelHelp" 
+            name="goal2LevelHelp"
+            placeholder="Example: full physical, partial physical, gestural, verbal, independent">
+        </div>
+
+        <div class="form-group">
+          <label for="goal2Progress">Quantitative Progress *</label>
+          <input 
+            type="text" 
+            id="goal2Progress" 
+            [(ngModel)]="sessionNote.goal2Progress" 
+            name="goal2Progress"
+            placeholder="Example: 7/10 trials, 70% accuracy">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="goal2CaregiverAble">Caregiver was able to... *</label>
+        <textarea 
+          id="goal2CaregiverAble" 
+          [(ngModel)]="sessionNote.goal2CaregiverAble" 
+          name="goal2CaregiverAble"
+          rows="2"
+          placeholder="Example: deliver specific praise statements following client compliance in 8/10 opportunities"></textarea>
+      </div>
+    </section>
+
+    <!-- Competency Check -->
+    <section class="form-section">
+      <h2>Competency Check</h2>
+      
+      <div class="form-group">
+        <label>Was a competency check conducted? *</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input 
+              type="radio" 
+              [(ngModel)]="sessionNote.competencyCheck" 
+              name="competencyCheck" 
+              value="YES">
+            YES
+          </label>
+          <label class="radio-label">
+            <input 
+              type="radio" 
+              [(ngModel)]="sessionNote.competencyCheck" 
+              name="competencyCheck" 
+              value="NO">
+            NO
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Response -->
+    <section class="form-section">
+      <h2>Client Response During Session</h2>
+      
+      <div class="form-group">
+        <label for="clientResponse">How did the client respond to caregiver during 97156 services?</label>
+        <textarea 
+          id="clientResponse" 
+          [(ngModel)]="sessionNote.clientResponse" 
+          name="clientResponse"
+          rows="3"
+          placeholder="Example: Client was present during session and demonstrated compliance to caregiver instructions in 9/10 opportunities. Client engaged in target behaviors with caregiver prompting."></textarea>
+      </div>
+    </section>
+
+    <!-- New Concerns -->
+    <section class="form-section">
+      <h2>New Concerns</h2>
+      
+      <div class="form-group">
+        <label for="newConcerns">New guardian/caregiver concerns that may necessitate future protocol modifications</label>
+        <textarea 
+          id="newConcerns" 
+          [(ngModel)]="sessionNote.newConcerns" 
+          name="newConcerns"
+          rows="3"
+          placeholder="Example: caregiver reported increase in maladaptive behavior during transitions, will address in next session. OR: no new concerns reported at this time."></textarea>
+      </div>
+    </section>
+
+    <!-- Follow-up Information -->
+    <section class="form-section">
+      <h2>Follow-up Information</h2>
+      
+      <div class="form-group">
+        <label for="homePractice">Home Practice Plan *</label>
+        <textarea 
+          id="homePractice" 
+          [(ngModel)]="sessionNote.homePractice" 
+          name="homePractice"
+          rows="2"
+          placeholder="Example: caregiver will implement token board during morning routine daily and record data"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="safetyReminders">Safety Reminders *</label>
+        <textarea 
+          id="safetyReminders" 
+          [(ngModel)]="sessionNote.safetyReminders" 
+          name="safetyReminders"
+          rows="2"
+          placeholder="Example: caregiver reviewed proper blocking techniques to ensure client and caregiver safety"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="followUpSchedule">Follow-up Caregiver Training Schedule</label>
+        <input 
+          type="text" 
+          id="followUpSchedule" 
+          [(ngModel)]="sessionNote.followUpSchedule" 
+          name="followUpSchedule"
+          placeholder="Leave blank to use default: 'follow-up caregiver training is scheduled per service plan'">
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <button type="button" class="btn btn-primary" (click)="generateNote()">
+        Generate Note
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="saveDraft()">
+        Save Draft
+      </button>
+    </div>
+  </form>
+
+  <!-- Generated Note Display -->
+  <div class="generated-note" *ngIf="generatedNote">
+    <h2>Generated 97156 Session Note</h2>
+    <div class="note-content">
+      <p>{{ generatedNote }}</p>
+    </div>
+    
+    <div class="note-actions">
+      <button class="btn btn-success" (click)="copyToClipboard()">
+        📋 Copy to Clipboard
+      </button>
+      <button class="btn btn-info" (click)="exportToPDF()">
+        📄 Export to PDF
+      </button>
+    </div>
+  </div>
+</div>
